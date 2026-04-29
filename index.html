@@ -755,6 +755,7 @@
   }
 
   function calculate() {
+    if (typeof gtag === "function") { gtag("event", "calculator_submit", {calculator_name: "cpa_calculator", page_title: document.title}); }
     var spend = parseFloat(document.getElementById('spend').value);
     var customers = parseFloat(document.getElementById('customers').value);
     var sector = document.getElementById('sector').value;
@@ -887,6 +888,7 @@
     }).then(function() {
       document.getElementById('optinForm').style.display = 'none';
       document.getElementById('optinSuccess').style.display = 'block';
+      if (typeof gtag === "function") { gtag("event", "form_submit", {form_id: "early-access", page_title: document.title}); }
     }).catch(function() {
       document.getElementById('optinForm').style.display = 'none';
       document.getElementById('optinSuccess').style.display = 'block';
